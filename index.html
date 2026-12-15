@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>田禾宮 · 小六壬掐指推演系統（深度解籤版）</title>
+  <style>
+    :root {
+      --bg-paper: #f7f3eb;
+      --bg-card: #fffdf9;
+      --bg-sub: #f2ece1;
+      --border-wood: #d5c6b0;
+      --border-strong: #9c8265;
+      --text-ink: #2b211a;
+      --text-muted: #6e5d4f;
+      --cinnabar-red: #a62c2b;
+      --imperial-gold: #b07d24;
+      --jade-green: #266b4c;
+      --indigo-blue: #2c5282;
+      --purple-void: #6b3fa0;
+      --touch-min-h: 50px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", Georgia, serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#e5dccb 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+      color: var(--text-ink);
+      line-height: 1.78;
+      padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* 頁首牌匾 */
+    header {
+      margin-bottom: 14px;
+      background: var(--bg-card);
+      border: 2.5px double var(--border-strong);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(43, 33, 26, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .temple-emblem {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 2px solid var(--imperial-gold);
+      background: #f5f2eb;
+      box-shadow: 0 0 0 3px var(--bg-card), 0 0 0 4.5px var(--border-wood);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .temple-emblem:active { transform: scale(0.96); }
+    .temple-emblem img {
+      width: 118%;
+      height: 118%;
+      object-fit: cover;
+      mix-blend-mode: multiply;
+    }
+    .emblem-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--cinnabar-red);
+      font-weight: bold;
+      font-size: 0.8rem;
+      padding: 4px;
+      line-height: 1.25;
+    }
+
+    .header-content { text-align: left; }
+    .temple-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .temple-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cinnabar-red);
+      letter-spacing: 4px;
+      border-bottom: 1.5px solid var(--imperial-gold);
+      padding-bottom: 1px;
+    }
+    .seal-badge {
+      display: inline-block;
+      border: 1.5px solid var(--cinnabar-red);
+      color: var(--cinnabar-red);
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 1px 5px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
+    header h1 {
+      color: var(--text-ink);
+      font-size: 1.42rem;
+      letter-spacing: 3px;
+      font-weight: 800;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Mobile-First 單欄堆疊 */
+    .grid-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 3px 12px rgba(43, 33, 26, 0.05);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-wood);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      min-height: var(--touch-min-h);
+      padding: 10px 8px;
+      background: var(--bg-sub);
+      border: 1.5px solid var(--border-wood);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:active { transform: scale(0.98); }
+    .tab-btn.active {
+      background: var(--cinnabar-red);
+      color: #fffdf9;
+      border-color: var(--cinnabar-red);
+      box-shadow: 0 2px 8px rgba(166, 44, 43, 0.25);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: var(--touch-min-h);
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-wood);
+      border-radius: 8px;
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 1rem;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e5d4f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--imperial-gold);
+      box-shadow: 0 0 0 3px rgba(176, 125, 36, 0.18);
+    }
+
+    .number-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .number-inputs input[type="number"] {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 12px 6px;
+    }
+    .lunar-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 手機底部固定單手操作列 */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 2px solid var(--imperial-gold);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(43, 33, 26, 0.12);
+      display: flex;
+      gap: 10px;
+    }
+    .btn-primary {
+      flex: 2;
+      min-height: 52px;
+      padding: 12px 16px;
+      background: var(--cinnabar-red);
+      color: #fffdf9;
+      border: 1.5px solid #87201f;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(166, 44, 43, 0.28);
+      transition: transform 0.12s ease, background 0.2s;
+    }
+    .btn-primary:active { transform: scale(0.97); background: #87201f; }
+
+    .btn-secondary {
+      flex: 1.1;
+      min-height: 52px;
+      padding: 12px 10px;
+      background: var(--bg-sub);
+      color: var(--text-ink);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s;
+    }
+    .btn-secondary:active { transform: scale(0.97); background: #e3d7c3; }
+
+    .hand-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    svg { width: 100%; max-width: 260px; height: auto; }
+    .node-circle {
+      fill: #fffdf9;
+      stroke: #9c8265;
+      stroke-width: 2;
+      transition: all 0.3s ease;
+    }
+    .node-text {
+      fill: #2b211a;
+      font-size: 14px;
+      font-weight: bold;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .node-sub {
+      fill: #6e5d4f;
+      font-size: 10px;
+      text-anchor: middle;
+    }
+    .node-active-1 { stroke: var(--indigo-blue); stroke-width: 3.5; fill: #ebf4ff; }
+    .node-active-2 { stroke: var(--imperial-gold); stroke-width: 3.5; fill: #fef9ec; }
+    .node-active-3 {
+      stroke: var(--cinnabar-red);
+      stroke-width: 4.5;
+      fill: #fdf2f2;
+      filter: drop-shadow(0 2px 6px rgba(166, 44, 43, 0.35));
+    }
+
+    .legend-bar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding: 6px 12px;
+      background: var(--bg-sub);
+      border-radius: 6px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* =========================================================
+       深度解籤結果區
+       ========================================================= */
+    .result-section {
+      margin-top: 16px;
+      display: none;
+      border-top: 3.5px solid var(--cinnabar-red);
+      scroll-margin-top: 14px;
+    }
+
+    .result-topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-wood);
+    }
+    .result-meta {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .btn-export-img {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      background: var(--imperial-gold);
+      color: #fffdf9;
+      border: 1.5px solid #8f6215;
+      box-shadow: 0 2px 6px rgba(176, 125, 36, 0.25);
+    }
+    .btn-export-img:active { transform: scale(0.98); background: #966819; }
+
+    /* 216卦專屬三合課訣匾額區 */
+    .triad-oracle-box {
+      background: linear-gradient(180deg, #fffaf0 0%, #f7efe0 100%);
+      border: 2px solid var(--imperial-gold);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 18px rgba(176, 125, 36, 0.08);
+    }
+    .triad-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-wood);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .triad-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .triad-stamp {
+      background: var(--cinnabar-red);
+      color: #fffdf9;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: 1.5px;
+    }
+    .triad-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      letter-spacing: 1.5px;
+    }
+    .triad-code {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-wood);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .triad-verse {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--cinnabar-red);
+      letter-spacing: 1.5px;
+      line-height: 1.8;
+      text-align: center;
+      padding: 12px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px dashed var(--imperial-gold);
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .triad-judgment {
+      font-size: 0.98rem;
+      line-height: 1.82;
+      color: var(--text-ink);
+      text-align: justify;
+    }
+    .triad-turning {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-wood);
+      font-size: 0.94rem;
+      color: #5c4938;
+      line-height: 1.75;
+    }
+
+    /* 三才階段卡片 */
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stage-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-wood);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stage-card.final {
+      background: #fffaf0;
+      border: 2px solid var(--imperial-gold);
+      box-shadow: 0 3px 10px rgba(176, 125, 36, 0.12);
+    }
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-wood);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .stage-title-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .stage-label { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+    .god-name { font-size: 1.55rem; font-weight: 800; color: var(--text-ink); letter-spacing: 2px; }
+    .stage-desc {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-ink);
+      text-align: justify;
+    }
+    .stage-tip {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 6px 10px;
+      border-radius: 5px;
+      border-left: 2.5px solid var(--border-strong);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border: 1px solid currentColor;
+    }
+    .badge-ji { color: var(--jade-green); background: rgba(38, 107, 76, 0.08); }
+    .badge-xiong { color: var(--cinnabar-red); background: rgba(166, 44, 43, 0.08); }
+    .badge-daxiong { color: var(--purple-void); background: rgba(107, 63, 160, 0.08); }
+
+    /* 深度解籤雙區塊 */
+    .analysis-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-box {
+      background: #ffffff;
+      border: 1px solid var(--border-wood);
+      border-left: 4.5px solid var(--cinnabar-red);
+      padding: 16px;
+      border-radius: 6px;
+    }
+    .detail-box.wuxing { border-left-color: var(--imperial-gold); }
+    .detail-box h3 {
+      color: var(--cinnabar-red);
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .detail-box.wuxing h3 { color: #8c5e11; }
+
+    .sub-block {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-wood);
+    }
+    .sub-block-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-ink);
+      margin-bottom: 4px;
+    }
+
+    .wuxing-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-wood);
+      padding: 13px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+
+    /* 宜 / 忌 雙欄小卡 */
+    .yi-ji-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 420px) { .yi-ji-grid { grid-template-columns: 1fr; } }
+
+    .yi-box, .ji-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .yi-box {
+      background: rgba(38, 107, 76, 0.07);
+      border: 1px solid rgba(38, 107, 76, 0.3);
+    }
+    .yi-box strong { color: var(--jade-green); display: block; margin-bottom: 3px; }
+    .ji-box {
+      background: rgba(166, 44, 43, 0.06);
+      border: 1px solid rgba(166, 44, 43, 0.3);
+    }
+    .ji-box strong { color: var(--cinnabar-red); display: block; margin-bottom: 3px; }
+
+    .poem-box {
+      margin: 12px 0;
+      background: var(--bg-sub);
+      border-left: 3.5px solid var(--border-strong);
+      padding: 12px 14px;
+      border-radius: 4px;
+    }
+    .poem-verse {
+      font-weight: 700;
+      color: var(--text-ink);
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+    .poem-explain {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-wood);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .error-msg {
+      color: var(--cinnabar-red);
+      font-size: 0.92rem;
+      font-weight: bold;
+      margin-top: 10px;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      line-height: 1.6;
+    }
+
+    /* 平板與桌機斷點 (>= 820px) */
+    @media (min-width: 820px) {
+      body { padding: 24px 20px; }
+      header { padding: 20px 28px; gap: 24px; margin-bottom: 24px; }
+      .temple-emblem { width: 108px; height: 108px; }
+      .header-content { text-align: center; }
+      .temple-title-row { justify-content: center; }
+      header h1 { font-size: 1.85rem; letter-spacing: 5px; }
+      header p { font-size: 0.9rem; letter-spacing: 1.5px; }
+
+      .grid-layout {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 12px;
+      }
+      .lunar-inputs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .mobile-sticky-bar {
+        position: static;
+        background: transparent;
+        backdrop-filter: none;
+        border-top: none;
+        padding: 0;
+        margin-top: 18px;
+        box-shadow: none;
+      }
+      .result-topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .btn-export-img { width: auto; min-height: 42px; }
+      .triad-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .stage-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .stage-header { flex-direction: column; text-align: center; }
+      .stage-title-left { flex-direction: column; align-items: center; gap: 2px; }
+      .analysis-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="temple-emblem" id="emblemBox" title="田禾宮 · 點擊可更換或載入本地圖示檔">
+      <img id="templeLogoImg" src="13.png" alt="田禾宮神尊圖示" />
+      <div class="emblem-fallback" id="emblemFallback">
+        <span>田禾宮</span>
+        <span style="font-size: 0.65rem; color: var(--text-muted); font-weight: normal; margin-top: 2px;">點擊載入</span>
+      </div>
+      <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
+    </div>
+
+    <div class="header-content">
+      <div class="temple-title-row">
+        <span class="temple-name">田禾宮</span>
+        <span class="seal-badge">誠心起課</span>
+      </div>
+      <h1>小六壬掐指推演</h1>
+      <p>古傳百六課訣（216卦全格） · 深度詳解版</p>
+    </div>
+  </header>
+
+  <div class="grid-layout">
+    <!-- 起課輸入卡片 -->
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-mode="number">靈動報數起課</button>
+        <button class="tab-btn" data-mode="lunar">農曆時辰起課</button>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="categorySelect">所占事項類別</label>
+          <select id="categorySelect">
+            <option value="career">事業 / 案件 / 轉職</option>
+            <option value="wealth">求財 / 報價 / 投資</option>
+            <option value="exam">考試 / 認證 / 審核</option>
+            <option value="relation">人際 / 合作 / 感情</option>
+            <option value="travel">出行 / 車輛 / 尋物</option>
+          </select>
+        </div>
+        <div>
+          <label for="matterInput">默念祈問事項（選填）</label>
+          <input type="text" id="matterInput" placeholder="例如：新案件 PO 是否順利成立..." />
+        </div>
+      </div>
+
+      <!-- 模式 A：報數起課 -->
+      <div id="panel-number">
+        <label>靜心默念所求之事，輸入三個正整數（初、中、終）</label>
+        <div class="number-inputs">
+          <input type="number" id="num1" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="初數" value="7" />
+          <input type="number" id="num2" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="中數" value="33" />
+          <input type="number" id="num3" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="終數" value="62" />
+        </div>
+      </div>
+
+      <!-- 模式 B：農曆時間起課 -->
+      <div id="panel-lunar" style="display: none;">
+        <div class="lunar-inputs">
+          <div>
+            <label for="lunarMonth">農曆月份</label>
+            <select id="lunarMonth"></select>
+          </div>
+          <div>
+            <label for="lunarDay">農曆日期</label>
+            <select id="lunarDay"></select>
+          </div>
+          <div>
+            <label for="shichen">起課時辰</label>
+            <select id="shichen"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <!-- 手機底部固定單手操作列 -->
+      <div class="mobile-sticky-bar">
+        <button type="button" class="btn-secondary" id="btnAuxAction">隨機取數</button>
+        <button type="button" class="btn-primary" id="btnMainCalc">起課推演</button>
+      </div>
+    </div>
+
+    <!-- 左手掌指節圖 -->
+    <div class="card hand-wrapper">
+      <svg viewBox="0 0 320 295" aria-label="左手小六壬指節圖">
+        <path d="M 75 255 L 75 105 Q 75 85 95 85 Q 115 85 115 105 L 115 195
+                 M 140 195 L 140 65 Q 140 45 160 45 Q 180 45 180 65 L 180 195
+                 M 205 195 L 205 90 Q 205 70 225 70 Q 245 70 245 90 L 245 255"
+              fill="none" stroke="#e5dccb" stroke-width="14" stroke-linecap="round" />
+        <polygon points="95,210 95,105 160,65 225,90 225,210 160,210"
+                 fill="none" stroke="#9c8265" stroke-width="1.5" stroke-dasharray="4 4" />
+
+        <g id="node-0" transform="translate(95, 210)">
+          <circle r="24" class="node-circle" />
+          <text class="node-text" y="-3">大安</text>
+          <text class="node-sub" y="12">木·食根</text>
+        </g>
+        <g id="node-1" transform="translate(95, 105)">
+          <circle r="24" class="node-circle" />
+          <text class="node-text" y="-3">留連</text>
+          <text class="node-sub" y="12">水·食尖</text>
+        </g>
+        <g id="node-2" transform="translate(160, 65)">
+          <circle r="24" class="node-circle" />
+          <text class="node-text" y="-3">速喜</text>
+          <text class="node-sub" y="12">火·中尖</text>
+        </g>
+        <g id="node-3" transform="translate(225, 90)">
+          <circle r="24" class="node-circle" />
+          <text class="node-text" y="-3">赤口</text>
+          <text class="node-sub" y="12">金·無尖</text>
+        </g>
+        <g id="node-4" transform="translate(225, 210)">
+          <circle r="24" class="node-circle" />
+          <text class="node-text" y="-3">小吉</text>
+          <text class="node-sub" y="12">木·無根</text>
+        </g>
+        <g id="node-5" transform="translate(160, 210)">
+          <circle r="24" class="node-circle" />
+          <text class="node-text" y="-3">空亡</text>
+          <text class="node-sub" y="12">土·中根</text>
+        </g>
+      </svg>
+      <div class="legend-bar">
+        <span style="color: var(--indigo-blue); font-weight: bold;">● 黛藍：初段</span> ｜
+        <span style="color: var(--imperial-gold); font-weight: bold;">● 鎏金：中段</span> ｜
+        <span style="color: var(--cinnabar-red); font-weight: bold;">● 硃砂：終局</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 推演結果區 -->
+  <div id="resultSection" class="card result-section">
+    <div class="result-topbar">
+      <div id="resultHeader" class="result-meta"></div>
+      <button type="button" class="btn-export-img" id="btnExportImg" title="將完整籤詩課單匯出為 PNG 圖片保存">
+        匯出靈籤圖卡
+      </button>
+    </div>
+
+    <!-- 216卦專屬三合課訣匾額 -->
+    <div class="triad-oracle-box" id="triadOracleBox"></div>
+
+    <!-- 三才階段詳解卡片 -->
+    <div class="stage-grid">
+      <div class="stage-card" id="card-stage1"></div>
+      <div class="stage-card" id="card-stage2"></div>
+      <div class="stage-card final" id="card-stage3"></div>
+    </div>
+
+    <!-- 雙欄深度解析 -->
+    <div class="analysis-grid">
+      <div class="detail-box wuxing" id="wuxingAnalysis"></div>
+      <div class="detail-box" id="finalDetail"></div>
+    </div>
+  </div>
+
+  <footer>田禾宮 · 敬製<br />卦象僅供參悟決策，事在人為、行善積福</footer>
+</div>
+
+<script>
+  function initTempleEmblem() {
+    const imgEl = document.getElementById("templeLogoImg");
+    const fallbackEl = document.getElementById("emblemFallback");
+    const emblemBox = document.getElementById("emblemBox");
+    const fileInput = document.getElementById("logoFileInput");
+
+    const cachedLogo = localStorage.getItem("tianhe_temple_logo");
+    if (cachedLogo) imgEl.src = cachedLogo;
+
+    imgEl.addEventListener("error", () => {
+      imgEl.style.display = "none";
+      fallbackEl.style.display = "flex";
+    });
+
+    imgEl.addEventListener("load", () => {
+      imgEl.style.display = "block";
+      fallbackEl.style.display = "none";
+    });
+
+    emblemBox.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target?.result;
+        if (typeof dataUrl === "string") {
+          imgEl.src = dataUrl;
+          try { localStorage.setItem("tianhe_temple_logo", dataUrl); } catch (_) {}
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /**
+   * 1. 六神深度解籤知識庫 (含古訣白話逐句解、三才階段心法、宜忌清單、領域剖析與行動錦囊)
+   */
+  const SIX_GODS = Object.freeze([
+    {
+      index: 0, name: "大安", short: "安", luck: "大吉", badgeClass: "badge-ji",
+      element: "木", deity: "青龍", direction: "正東 / 西南", numbers: "1, 5, 7",
+      timingHint: "逢寅卯辰日（或農曆初一、十五、初七），或早上 07:00–11:00 氣場最旺。",
+      poem: "大安事事昌，求財在南方，失物西北去，身健壽命長，行人身未動，病者主無妨。",
+      poemBreakdown: "【白話逐句解】大安主根基穩固、萬事順遂；若問求財宜往南方發展；遺失物品多在西北方或家中未遠離；問出行代表對方尚未動身或行程平穩；問健康則無大礙、平安康泰。",
+      triadClause: ["青龍坐鎮基業穩", "中流砥柱氣平和", "終歸安泰福澤長"],
+      stageMeanings: [
+        "【起步穩健 · 根基深厚】事情在萌芽與起步階段就具備良好的基礎與資源，局勢完全掌握在自己手中，外部沒有迫切危機，最適合冷靜盤點籌碼、從容佈局。",
+        "【過程平順 · 按部就班】推進途中不會出現劇烈震盪或突發黑天鵝，只要依循既有制度、標準作業流程（SOP）穩步執行即可，但節奏偏穩健而非爆發型。",
+        "【終局安定 · 落袋為安】最終結果平穩落地、安全過關。雖然未必有一夜暴富或戲劇性驚喜，但勝在確定性極高、根基扎實且沒有後續糾紛。"
+      ],
+      stageTips: [
+        "初段心法：切忌因環境安逸而鬆懈，趁勢把規則與底線定清楚。",
+        "中段心法：守成重於開創，維持既有節奏，不要隨意更改已談妥的方案。",
+        "終局心法：見好就收、穩妥簽收成果，切莫貪心追加額外風險。"
+      ],
+      yi: "按部就班、簽訂長期合約、盤點內部資源、鞏固既有客戶、靜心備考。",
+      ji: "朝令夕改、盲目冒進、過度投機短線、無故打破現有穩定局面。",
+      domains: {
+        career: {
+          analysis: "現職根基相當穩固，主管與團隊對您的專業信任度高。若是評估新專案或轉職，代表目標單位體制健全、步調穩定；若大安落於終局，象徵順利錄取或專案安穩結案。",
+          action: "【田禾宮錦囊】在職者宜善用目前穩固的籌碼爭取核心資源；轉職者切忌衝動裸辭，務必在現職安穩的保護傘下低調面試、騎驢找馬。"
+        },
+        wealth: {
+          analysis: "正財運勢穩健，屬於「一分耕耘、一分收穫」的格局，本金安全性高，既有客戶續單或固定收益表現良好，但不宜期待短線暴漲。",
+          action: "【田禾宮錦囊】資金配置以穩健保本、長期價值型標的為主；商業報價維持合理利潤即可成交，無需刻意壓低價格搶單。"
+        },
+        exam: {
+          analysis: "考運極佳且心態沉穩，臨場不易緊張失常。考題與審核重點多落在平時準備的基礎範圍內，只要不粗心大意，過關機率極高。",
+          action: "【田禾宮錦囊】考前保持正常作息即可，不必熬夜硬塞偏門冷題；作答時穩紮穩打、逐題檢查填卡與細節即可高分過關。"
+        },
+        relation: {
+          analysis: "雙方關係平靜和諧、互信基礎深厚，沒有暗中猜忌或第三者干擾；若問商業合作，代表對方作風務實、誠意十足。",
+          action: "【田禾宮錦囊】感情上適合細水長流地陪伴與深入溝通；合作上宜建立長期互惠機制，誠懇相待必能長久。"
+        },
+        travel: {
+          analysis: "出行一路平安順暢，交通與車輛機械狀況穩定；若問尋物，物品多半還在原地、辦公室或家中西北角落，並未真正遺失。",
+          action: "【田禾宮錦囊】按原訂時間從容出發即可；尋物時冷靜回想最後使用地點，往高處或衣物夾層仔細翻找便能尋獲。"
+        }
+      }
+    },
+    {
+      index: 1, name: "留連", short: "留", luck: "小凶", badgeClass: "badge-xiong",
+      element: "水", deity: "玄武", direction: "北方", numbers: "2, 8, 10",
+      timingHint: "逢亥子日（或農曆初二、初八、二十），或晚間 21:00–01:00 才會有消息動靜。",
+      poem: "留連事難成，求謀日未明，官事凡宜緩，去者未回程，失物南方見，急討方稱心。",
+      poemBreakdown: "【白話逐句解】留連主拖延、受阻與不明朗；所謀之事短期難見明確結果，公文與官非宜緩不宜急；遠行之人歸期未定；失物若在南方須立刻追討才能找回。",
+      triadClause: ["玄武迷霧初未明", "反覆遷延事多磨", "欲速不達宜緩圖"],
+      stageMeanings: [
+        "【起步膠著 · 資訊未明】事情在初期就陷入審核卡關、窗口已讀不回或條件曖昧不明的狀態，對方內部意見尚未統一，遲遲不肯表態。",
+        "【過程拖延 · 反覆拉鋸】執行期間一定會遇到規格反覆修改、簽核流程冗長、人力調度延遲等狀況，原本預估的時程表務必預留緩衝。",
+        "【終局滯留 · 懸而未決】最終容易陷入「暫時擱置、無明確結論」的拉鋸狀態，短期內難有痛快結果，需做好長期抗戰與多手準備。"
+      ],
+      stageTips: [
+        "初段心法：先釐清真正的決策者是誰，不要在沒有決策權的窗口上空耗時間。",
+        "中段心法：把時程表拉寬至少 30%，將等待期轉為精進內部準備的緩衝期。",
+        "終局心法：若事不可為，果斷設定停損點抽身，切忌陷入無止盡的沉沒成本泥淖。"
+      ],
+      yi: "耐心等待、蒐集隱藏情報、修補細節漏洞、同步準備備案（Plan B）、低調蓄力。",
+      ji: "急躁催逼、在資訊不透明時盲目簽約或墊資、情緒化攤牌、把雞蛋全放同一個籃子。",
+      domains: {
+        career: {
+          analysis: "內部審核流程冗長、主管或客戶高層猶豫不決。轉職面試後極容易進入漫長無聲的等待期（Freeze 或流程卡關），並非您能力不足，而是大環境時機未到。",
+          action: "【田禾宮錦囊】不要只死守單一機會，務必同時投遞其他備選職缺或推進其他案件；對現有窗口保持禮貌性定期追蹤即可，切忌奪命連環催。"
+        },
+        wealth: {
+          analysis: "資金周轉變慢、應收帳款容易延遲入帳，報價單常被壓在採購或財務端反覆比價評估，短期內現金流不易快速回籠。",
+          action: "【田禾宮錦囊】嚴格控管現金水位與帳期（Payment Terms），避免先行墊付大額成本；投資上宜觀望減碼，切忌在盤整陰跌時急著攤平。"
+        },
+        exam: {
+          analysis: "複習時容易在冷門細節上鑽牛角尖導致進度落後，考試成績公佈或證照審核發證時間也可能比原訂日期延後。",
+          action: "【田禾宮錦囊】先抓大放小、掌握核心高頻考點，別被單一難題卡住；報名文件與資格證明務必提前雙重確認，避免補件延誤。"
+        },
+        relation: {
+          analysis: "雙方溝通存在無形隔閡，彼此都有心事藏在心裡不願說破，關係處於冷處理、曖昧停滯或舊問題反覆糾纏的狀態。",
+          action: "【田禾宮錦囊】此時逼問答案只會讓對方更退縮，不如先給彼此空間沉澱，用溫和、不帶壓力的日常關心慢慢融冰。"
+        },
+        travel: {
+          analysis: "行程極易遇到交通壅塞、班次延誤、天候干擾或臨時改期；若問尋物，東西被雜物遮蔽或壓在角落，一時半刻難以發現。",
+          action: "【田禾宮錦囊】出門務必提早 30–60 分鐘出發並查詢即時路況；尋物時把桌面與抽屜徹底清空翻找，特別留意南方或低處。"
+        }
+      }
+    },
+    {
+      index: 2, name: "速喜", short: "喜", luck: "大吉", badgeClass: "badge-ji",
+      element: "火", deity: "朱雀", direction: "正南", numbers: "3, 6, 9",
+      timingHint: "逢巳午日（或農曆初三、初六、初九），或上午 09:00–13:00 捷報最容易傳來。",
+      poem: "速喜喜來臨，求財向南行，失物申未午，逢人路上尋，官事有福德，病者無禍侵。",
+      poemBreakdown: "【白話逐句解】速喜主好消息即刻到來、進展神速；求財宜往南方拓展；失物在下午申未午時（11–17點）經人指點可尋回；官非訴訟有貴人福德化解，病痛亦無大礙。",
+      triadClause: ["朱雀銜書報佳音", "風火相助捷報傳", "喜氣盈門功名就"],
+      stageMeanings: [
+        "【起步迅猛 · 契機乍現】開局就有好消息、急單或意外的貴人邀約出現，雙方需求一拍即合，推進速度遠超預期。",
+        "【過程順暢 · 綠燈全開】中間環節溝通極為順暢，關鍵窗口或決策者會主動幫忙疏通障礙，大幅壓縮原本漫長的等待時間。",
+        "【終局報喜 · 塵埃落定】最終結果明朗且令人滿意，好消息會在極短時間內正式確認，適合趁熱打鐵、快速收網。"
+      ],
+      stageTips: [
+        "初段心法：機會稍縱即逝，收到訊號立刻回應，展現高度行動力。",
+        "中段心法：乘勝追擊，把所有需要的資料與報價一次備齊，不給對方猶豫冷卻的空間。",
+        "終局心法：火旺易燥，喜事成真後仍需確認書面細節，避免樂極生悲。"
+      ],
+      yi: "主動出擊、快速拍板簽約、聯繫關鍵決策人、發表提案、向南方拓展業務。",
+      ji: "猶豫不決、過度觀望錯失良機、說話太快不經大腦、忽略合約細微條款。",
+      domains: {
+        career: {
+          analysis: "急單湧現、獵頭主動聯繫，或面試後極快收到錄取通知（Offer）！目前正處於運勢上升的黃金窗口期，對方對您的專業高度認可。",
+          action: "【田禾宮錦囊】把握「兵貴神速」原則，履歷、報價單與測試排程務必第一時間送出，主動引導對方進入簽核與拍板節奏。"
+        },
+        wealth: {
+          analysis: "財運來得快、成交效率極高，利於短期專案結算、業務衝刺或向南方市場拓展新客源，資金回報速度令人滿意。",
+          action: "【田禾宮錦囊】適合快節奏成交與落袋為安；若有短期獲利機會，達到預期目標即可果斷收割，切忌貪多戀戰。"
+        },
+        exam: {
+          analysis: "考運極旺、思緒敏捷靈感佳，容易精準猜中命題重點或遇到最熟悉的拿手題型，成績與審核結果也會比預期更快揭曉。",
+          action: "【田禾宮錦囊】考前衝刺重點筆記效果極佳；進考場相信第一直覺，除非發現明顯計算錯誤，否則不要輕易塗改原本的答案。"
+        },
+        relation: {
+          analysis: "氣氛熱絡陽光、溝通暢快無礙，有誤會冰釋或收到對方主動示好、邀約的驚喜消息，人際魅力大增。",
+          action: "【田禾宮錦囊】大方表達善意與熱情，主動邀約見面或電話溝通，真誠直接的互動最能打動人心。"
+        },
+        travel: {
+          analysis: "一路綠燈暢通無阻，極可能提早抵達目的地；車輛保養或維修進度比預期更快完成，甚至有額外優惠或好消息。",
+          action: "【田禾宮錦囊】保持愉快心情出發即可；若在尋找遺失物，多問問身邊的人或沿著剛走過的路徑回頭找，很快就能找到。"
+        }
+      }
+    },
+    {
+      index: 3, name: "赤口", short: "口", luck: "凶", badgeClass: "badge-xiong",
+      element: "金", deity: "白虎", direction: "正西", numbers: "4, 7, 10",
+      timingHint: "逢申酉日（或農曆初四、十四、二十四），或下午 15:00–19:00 易見分曉與交鋒。",
+      poem: "赤口主口舌，官非切宜防，失物速速討，行人有驚慌，六畜多作怪，病者出西方。",
+      poemBreakdown: "【白話逐句解】赤口主口舌爭執、條件攻防與契約官非，務必嚴加防範；失物必須立刻追討否則難回；出行之人易受驚嚇或遇突發狀況，須防金屬利器與交通意外。",
+      triadClause: ["白虎當關起爭鋒", "唇槍舌劍多折衝", "須防口舌與官非"],
+      stageMeanings: [
+        "【起步爭執 · 嚴苛試探】一開始就面臨對方嚴苛的條件要求、採購砍價或立場分歧，必須先經歷一番唇槍舌戰與實力展現才能推進。",
+        "【過程摩擦 · 認知落差】執行中極易因溝通誤解、規格定義模糊或部門權責不清產生激烈爭執，需步步為營防範小人作梗。",
+        "【終局攻防 · 條款博弈】臨門一腳簽約、核薪或離職交接時，價格、條款與責任歸屬會出現強烈拉鋸，務必白紙黑字鎖死所有細節。"
+      ],
+      stageTips: [
+        "初段心法：先禮後兵，把底線與專業標準攤在陽光下，不要做模糊的口頭承諾。",
+        "中段心法：所有溝通改用 Email 或書面留存紀錄，對事不對人，避免情緒化字眼。",
+        "終局心法：逐字審閱合約、Offer Letter 與驗收條款，寧可慢簽也不要留下爭議尾巴。"
+      ],
+      yi: "白紙黑字立約、逐條核對規格金額、保持冷靜理性、留存書面溝通證據、檢查車輛煞車與金屬機件。",
+      ji: "口頭承諾、情緒化爭吵、簽署模糊不清的合約、開快車搶黃燈、在背後議論他人是非。",
+      domains: {
+        career: {
+          analysis: "合約條款、核薪結構（Package）或測試規格存在強烈攻防。客戶採購端容易在價格與交期上施壓；若問轉職，提離職交接或談判薪資時易有口舌是非。",
+          action: "【田禾宮錦囊】用專業數據與明確條款說話，將交付範圍（Scope）與驗收標準條列寫進信件；談判時語氣堅定但態度平和，切忌被對方激怒。"
+        },
+        wealth: {
+          analysis: "容易因價格、折扣率或付款條件談不攏而陷入僵局，投資市場波動劇烈、多空交戰，亦須嚴防帳款爭議與合約文字陷阱。",
+          action: "【田禾宮錦囊】報價務必預留議價緩衝空間，合約中的違約金與付款節點須逐條審核；投資操作嚴格執行停損紀律，切忌逆勢槓桿。"
+        },
+        exam: {
+          analysis: "容易因粗心看錯題目否定詞（如「下列何者為非」）、填錯欄位而冤枉失分，或與監考、審核人員在規則認定上產生摩擦。",
+          action: "【田禾宮錦囊】審題時用筆圈出關鍵字，放慢閱讀速度；遵守考場與送審的一切程序規定，切勿心存僥倖。"
+        },
+        relation: {
+          analysis: "「言多必失」之象，雙方極易因語氣急躁、翻舊帳或第三方傳話誤會而爆發爭吵與冷戰。",
+          action: "【田禾宮錦囊】發生分歧時先暫停對話 10 分鐘冷靜情緒，就事論事、少說氣話，退一步便能化解白虎煞氣。"
+        },
+        travel: {
+          analysis: "行車務必高度專注，嚴防擦撞、罰單或突發路況驚嚇；車輛進廠保養時，要特別留意金屬機件、煞車系統或異音問題。",
+          action: "【田禾宮錦囊】開車保持安全車距、絕不搶快；貴重物品與證件隨身收好，避免因一時疏忽遺失或遭竊。"
+        }
+      }
+    },
+    {
+      index: 4, name: "小吉", short: "吉", luck: "吉", badgeClass: "badge-ji",
+      element: "木", deity: "六合", direction: "西南", numbers: "1, 5, 7",
+      timingHint: "逢寅卯未日（或農曆初一、初五、初七），或下午 13:00–15:00（未時）貴人助力最顯。",
+      poem: "小吉最吉昌，路上好商量，陰人來報喜，失物在坤方，行人即便至，交關甚是強。",
+      poemBreakdown: "【白話逐句解】小吉主和合吉利，凡事好商量；有女性貴人或中間人帶來好消息；遺失物品在西南方（坤方）；遠行者很快抵達，商業交易與合作洽談特別順利。",
+      triadClause: ["六合春風貴人牽", "和氣生財好商量", "水到渠成終圓滿"],
+      stageMeanings: [
+        "【起步和合 · 貴人牽線】開局氣氛友善融洽，有中間人、同事或女性貴人從中牽線搭橋，具備極佳的協商基礎與人脈支持。",
+        "【過程協調 · 互利雙贏】推進途中縱使遇到小問題，也能秉持「凡事好商量」的態度，透過適度妥協與資源交換順利化解阻力。",
+        "【終局圓滿 · 細水長流】雖非驚天動地的一夜暴富，但能達成雙方都能滿意接受的雙贏結果，人和事順、圓滿收尾。"
+      ],
+      stageTips: [
+        "初段心法：善用人脈網絡與中間人引薦，比自己單打獨鬥事半功倍。",
+        "中段心法：保持彈性與同理心，適度讓利反而能換取更大的合作空間。",
+        "終局心法：飲水思源，感謝過程中協助的貴人與團隊，為下次合作鋪路。"
+      ],
+      yi: "團隊協作、跨部門溝通、尋求貴人引薦、商務談判妥協雙贏、約會聯誼、往西南方辦事。",
+      ji: "孤軍奮戰、剛愎自用、斤斤計較小利、對協助者態度冷漠。",
+      domains: {
+        career: {
+          analysis: "非常利於團隊合作、跨部門協調，或透過學長姐、前同事、女性貴人內推轉職。談判桌上雙方都有合作誠意，只要彼此退讓一步就能順利成局。",
+          action: "【田禾宮錦囊】主動聯繫人脈網絡打聽消息，溝通時多用「我們如何一起把這件事做成」的雙贏話術，貴人自然會推您一把。"
+        },
+        wealth: {
+          analysis: "正偏財皆有小利可得，適合薄利多銷、穩健合作分潤或既有客戶介紹新單，女性客戶或西南方合作夥伴會帶來不錯的財氣。",
+          action: "【田禾宮錦囊】見好就收、積少成多，適合與理念相合的夥伴共同規劃穩健理財或合資小額專案。"
+        },
+        exam: {
+          analysis: "考運平順安穩，若有分組報告、口試面談或實作認證，能獲得評審老師或隊友的善意引導與協助，順利過關。",
+          action: "【田禾宮錦囊】多與同儕交流筆記與考古題，口試時保持微笑與謙和有禮的態度，印象分數會大幅加分。"
+        },
+        relation: {
+          analysis: "六合主和合，感情升溫、互動甜蜜溫馨，過去的小誤會能透過溫和溝通徹底化解，單身者亦有機會經由親友介紹認識良緣。",
+          action: "【田禾宮錦囊】把握良機主動安排聚會或餐敘，真誠傾聽對方需求，關係將邁向更穩固的新階段。"
+        },
+        travel: {
+          analysis: "旅途愉快順心、沿途多有便利與貴人指路；若問尋物，往西南方尋找或詢問家中／辦公室女性成員很快會有線索。",
+          action: "【田禾宮錦囊】放鬆心情享受行程，結伴同行比獨自前往更加順利愉快。"
+        }
+      }
+    },
+    {
+      index: 5, name: "空亡", short: "空", luck: "大凶", badgeClass: "badge-daxiong",
+      element: "土", deity: "勾陳", direction: "中央（宜靜守）", numbers: "3, 6, 9",
+      timingHint: "逢辰戌丑未日（四季土旺之日），或需待下個節氣輪轉後方有新局。",
+      poem: "空亡事不祥，陰人多乖張，求財無利益，行人有災殃，失物尋不見，官事有刑傷。",
+      poemBreakdown: "【白話逐句解】空亡主虛假、落空與無實質結果；須防小人暗中作梗；求財無利可圖且易虧損；遠行恐生波折；失物極難尋回，官司訴訟易受牽連。",
+      triadClause: ["勾陳落空鏡花影", "中途生變局難全", "竹籃打水宜早退"],
+      stageMeanings: [
+        "【起步虛浮 · 條件未熟】初期看似有機會或對方口頭承諾很漂亮，實則預算未批、組織未定或只是隨口試探，切勿過早投入核心資源。",
+        "【過程生變 · 計畫翻盤】原本談好的計畫在中途會出現重大意外變數（如客戶專案取消、高層異動、政策急轉彎），迫使一切歸零重來。",
+        "【終局落空 · 無疾而終】最終結果容易「竹籃打水一場空」或不了了之。既然天時未至，建議及早停損轉向，把精力留給更有把握的戰場。"
+      ],
+      stageTips: [
+        "初段心法：聽其言更要觀其行，在沒有看到白紙黑字或實質訂金前，絕不輕信口頭畫餅。",
+        "中段心法：隨時準備替代方案（Plan B），一旦發現苗頭不對立刻縮小投入規模。",
+        "終局心法：塞翁失馬、焉知非福，放下對單一結果的執念，轉身即是新局。"
+      ],
+      yi: "及早停損止血、重新盤點風險、靜心修身養性、另起爐灶尋找新方向、檢查隨身貴重財物。",
+      ji: "衝動裸辭、重金押注、輕信口頭畫餅、借貸擔保、在沒有確切把握下強行推進。",
+      domains: {
+        career: {
+          analysis: "專案極可能因客戶預算凍結而取消，或面試後石沉大海、職缺臨時關閉。絕對不可在看到空亡時衝動提離職或無條件降薪妥協。",
+          action: "【田禾宮錦囊】立刻啟動備案，把時間與精力轉移到其他確定性高的專案或面試機會上；現職保持低調穩健，靜待組織風波過去。"
+        },
+        wealth: {
+          analysis: "求財無利、嚴防金融詐騙、虛假合作畫大餅或投資標的暴雷，任何高報酬承諾背後都隱藏著本金虧損的風險。",
+          action: "【田禾宮錦囊】守住荷包就是賺錢！全面暫停高風險投資、不替人作保、接案務必先收足額訂金再動工。"
+        },
+        exam: {
+          analysis: "目前複習方向可能偏離真正考點，或考試當天因身體疲勞、臨時突發狀況導致發揮失常，成績難以達到預期目標。",
+          action: "【田禾宮錦囊】立刻重新檢視考綱與歷屆試題校正方向，切忌閉門造車；考前務必檢查准考證、身分證件與文具，防範烏龍事件。"
+        },
+        relation: {
+          analysis: "期望容易落空、對方的承諾難以兌現，雙方缺乏實質交集或漸行漸遠，強求只會讓自己陷入內耗與委屈。",
+          action: "【田禾宮錦囊】保持平常心、順其自然，把重心拉回自己身上充實生活，緣分到了自然會遇見對的人。"
+        },
+        travel: {
+          analysis: "原訂行程極易因天候、預約取消或突發狀況而臨時泡湯撲空；出門在外務必提高警覺，嚴防錢包、手機或鑰匙遺失。",
+          action: "【田禾宮錦囊】出發前再次確認訂位與營業時間；隨身貴重物品貼身保管，切勿隨手放置於公共場所。"
+        }
+      }
+    }
+  ]);
+
+  /**
+   * 2. 古傳百六課訣：216 卦專屬三合斷語引擎
+   */
+  const SPECIAL_TRIAD_PATTERNS = {
+    "0-0-0": {
+      title: "三陽開泰課（純安重木格）",
+      verse: "三安疊翠青龍吟，根深蒂固萬事寧；不動如山福自至，歲月靜好見真金。",
+      judgment: "三才皆落「大安」，乃古訣中最穩固之「純陽靜守格」。表示天時、地利、人和皆已就位，無任何外邪侵擾。此卦最忌畫蛇添足或急躁冒進，只需按部就班、穩扎穩打，最終必然圓滿成事。"
+    },
+    "1-1-1": {
+      title: "重水淹留課（純留重水格）",
+      verse: "三重玄武雲遮月，進退維谷水漫堤；急躁強求徒自困，靜待風來撥雲霧。",
+      judgment: "三才皆見「留連」，水勢氾濫而無堤防，代表事情從頭到尾都處於極度膠著、資訊不透明或審核停擺狀態。切忌在此時強行催促或投入重本，宜以退為進、另闢蹊徑，待下個節氣再行定奪。"
+    },
+    "2-2-2": {
+      title: "三昧真火課（純喜重火格）",
+      verse: "三雀朝陽紅日升，風馳電掣捷報頻；乘風破浪須趁早，莫待火盡煙消散。",
+      judgment: "三才皆落「速喜」，火勢炎上、光明璀璨，主事情發展神速、貴人全力相助且好消息接連不斷。唯火旺易燥，務必「趁熱打鐵、快速拍板」，切勿拖延猶豫，以免錯過最佳黃金時機。"
+    },
+    "3-3-3": {
+      title: "白虎當道課（純口重金格）",
+      verse: "三虎咆哮金鐵鳴，步步荊棘防暗箭；退一步海闊天空，莫爭一時口舌勝。",
+      judgment: "三才皆逢「赤口」，肅殺之氣極重，代表從洽談、執行到收尾都充滿激烈的利益衝突、法務糾紛或人際撕裂。凡事不可意氣用事，重要承諾務必白紙黑字留存證據，必要時寧可讓利避禍。"
+    },
+    "4-4-4": {
+      title: "六合咸亨課（純吉和合格）",
+      verse: "三合春風拂柳綠，貴人扶助百事順；以和為貴終有慶，細水長流福滿門。",
+      judgment: "三才皆落「小吉」，象徵人際和諧、上下一心。雖非一夜暴富之象，但每一步都有貴人暗中牽線、逢凶化吉。非常利於團隊合作、跨界結盟與協商談判，只要保持謙和態度，必得雙贏。"
+    },
+    "5-5-5": {
+      title: "三空寂滅課（純空重土格）",
+      verse: "三入空門萬象虛，鏡花水月終難留；放下執念另起灶，塞翁失馬焉知福。",
+      judgment: "三才皆落「空亡」，在古法中稱為「三大空」。所問之事目前完全缺乏實質根基，極可能只是虛晃一招或註定無果。建議立刻停止無謂消耗、及時止損，把心力轉向其他更務實的目標。"
+    },
+    "0-2-3": {
+      title: "安喜口舌課（青龍生火克金格）",
+      verse: "初安根穩喜訊催，中途順風勢如虹；莫道臨門無波折，白虎把關須慎言。",
+      judgment: "開局「大安」底氣十足，中段「速喜」推進極快，但終局落入「赤口」，形成典型的「火克金」消耗局。代表前期溝通與機會都極好，但到了最後簽約、核薪或驗收階段，必有一番嚴苛的條件攻防，切忌大意。"
+    },
+    "5-1-2": {
+      title: "枯木逢春課（絕處逢生格）",
+      verse: "初陷空亡意闌珊，中經留連路漫漫；守得雲開見朱雀，一朝速喜滿堂歡。",
+      judgment: "開局看似無望（空亡），過程又經歷漫長等待（留連），但終局一躍而入「速喜」，水火既濟、逆轉翻盤！此課專主「先難後易、起死回生」，只要前期沉住氣不輕言放棄，最終必有意外之喜。"
+    },
+    "2-4-0": {
+      title: "喜合歸安課（三吉連環格）",
+      verse: "朱雀報喜六合迎，青龍安鎮定乾坤；三吉相生無阻礙，功成名就福澤深。",
+      judgment: "「速喜—小吉—大安」乃三吉星順流而下，既有快速開啟的契機，又有貴人協調的助力，最終穩穩落袋為安。無論求財、轉職或專案推進，皆屬上上大吉之課。"
+    }
+  };
+
+  function generateTriadOracle(g1, g2, g3) {
+    const key = `${g1.index}-${g2.index}-${g3.index}`;
+    const serialNo = g1.index * 36 + g2.index * 6 + g3.index + 1;
+
+    if (SPECIAL_TRIAD_PATTERNS[key]) {
+      return { serialNo, ...SPECIAL_TRIAD_PATTERNS[key] };
+    }
+
+    let patternTag = "";
+    let relationNote = "";
+
+    if (g1.index === g2.index && g2.index !== g3.index) {
+      patternTag = `前伏後變格`;
+      relationNote = `初、中兩段同守「${g1.name}」，顯示前期狀態維持甚久，直至終局才轉化為「${g3.name}」，成敗關鍵在於後期的應變與收尾把關。`;
+    } else if (g2.index === g3.index && g1.index !== g2.index) {
+      patternTag = `中定終局格`;
+      relationNote = `由「${g1.name}」起頭後，中、終兩段皆歸於「${g3.name}」，顯示中期一旦定調，後續便會沿著「${g3.name}」的軌跡持續發酵，難以輕易逆轉。`;
+    } else if (g1.index === g3.index && g1.index !== g2.index) {
+      patternTag = `首尾還原格`;
+      relationNote = `起於「${g1.name}」，中段雖經歷「${g2.name}」的波瀾插曲，但終局又回到「${g3.name}」的原點，象徵繞了一圈後仍回歸最初的基本盤。`;
+    } else {
+      patternTag = `三才流轉格`;
+      relationNote = `三段分見「${g1.name}、${g2.name}、${g3.name}」，局勢層層遞進、變化豐富，必須依循各階段的節奏靈活調整策略。`;
+    }
+
+    const title = `${g1.short}${g2.short}${g3.short}課（${g1.deity}入${g3.deity} · ${patternTag}）`;
+    const verse = `${g1.triadClause[0]}，${g2.triadClause[1]}；${g3.triadClause[2]}，三才合斷定吉凶。`;
+
+    const goodCount = [g1, g2, g3].filter(g => g.luck.includes("吉")).length;
+    let verdictSummary = "";
+    if (goodCount === 3) {
+      verdictSummary = "三才皆吉，氣場純粹順暢，天時與人謀高度契合，宜積極把握、大膽推進。";
+    } else if (goodCount === 2) {
+      verdictSummary = g3.luck.includes("吉")
+        ? "三才之中得二吉星護持，且終局落吉，雖有小波折但大局向好，終能得償所願。"
+        : "前中段雖有二吉星鋪路，惜終局見凶，務必在收尾與細節把關上加倍謹慎，防功虧一簣。";
+    } else if (goodCount === 1) {
+      verdictSummary = g3.luck.includes("吉")
+        ? "三才之中僅一吉星卻落在終局，乃「苦盡甘來、逆境翻身」之象，前期受挫切勿氣餒。"
+        : "三才之中二凶一吉且終局偏弱，整體阻力大於助力，凡事宜守不宜攻，多留退路為上。";
+    } else {
+      verdictSummary = "三才皆不見吉星，時運與條件尚未成熟，強求易招損耗，建議暫緩腳步、靜待時機轉圜。";
+    }
+
+    const judgment = `${relationNote}${verdictSummary}`;
+    return { serialNo, title, verse, judgment };
+  }
+
+  /**
+   * 3. 五行生剋雙重演化引擎 (初➔中 與 中➔終 完整推演)
+   */
+  const WUXING_ORDER = ["木", "火", "土", "金", "水"];
+
+  function getWuxingInteraction(fromGod, toGod, stageSpanLabel) {
+    const fEl = fromGod.element;
+    const tEl = toGod.element;
+    const fIdx = WUXING_ORDER.indexOf(fEl);
+    const tIdx = WUXING_ORDER.indexOf(tEl);
+    const diff = (tIdx - fIdx + 5) % 5;
+
+    switch (diff) {
+      case 0:
+        return {
+          type: `比和（雙${tEl}同氣）`,
+          trend: "氣場疊加 · 態勢延續",
+          desc: `${stageSpanLabel}同屬「${tEl}」，代表局勢方向不會突然轉彎，前階段的吉凶能量會在後階段被進一步放大與確認。`
+        };
+      case 1:
+        return {
+          type: `相生（${fEl}生${tEl} · 順生）`,
+          trend: "順勢放大 · 漸入佳境",
+          desc: `${stageSpanLabel}呈現順生格局，前階段的行動與累積（${fEl}）直接滋養轉化為後階段的成果（${tEl}），事態發展順理成章。`
+        };
+      case 2:
+        return {
+          type: `相剋（${fEl}剋${tEl} · 我剋）`,
+          trend: "主動破局 · 費力掌控",
+          desc: `${stageSpanLabel}為我方主動剋制，必須依靠積極出擊、強硬談判或嚴格把關（${fEl}），才能打破後階段（${tEl}）的阻力拿下結果。`
+        };
+      case 3:
+        return {
+          type: `相剋（${tEl}剋${fEl} · 剋我）`,
+          trend: "外部制衡 · 考驗升級",
+          desc: `${stageSpanLabel}反受制衡，後階段能量（${tEl}）回頭壓制前階段（${fEl}），代表原本推進的節奏會遭遇外部規則、條款或突發變數的嚴格檢驗。`
+        };
+      case 4:
+        return {
+          type: `相生（${tEl}生${fEl} · 回頭生）`,
+          trend: "苦盡甘來 · 貴人反哺",
+          desc: `${stageSpanLabel}形成回頭相生，即使前期經歷磨合或等待（${fEl}），後階段（${tEl}）仍會帶來實質支援與圓滿反哺。`
+        };
+      default:
+        return { type: "氣機流轉", trend: "動態演變", desc: "局勢隨時間推移逐步明朗，宜審時度勢。" };
+    }
+  }
+
+  function synthesizeTrajectory(g1, g2, g3) {
+    const isGood = g => g.luck.includes("吉");
+    const s1 = isGood(g1), s2 = isGood(g2), s3 = isGood(g3);
+
+    if (s1 && s2 && s3) return "【全吉順風局】從起步、過程到結果一路綠燈，天時地利人和俱備，大膽推進即可。";
+    if (!s1 && !s2 && !s3) return "【全凶阻滯局】三階段皆見阻力或變數，現階段大環境與時機明顯不利，強烈建議暫緩行動、保守觀望。";
+    if (!s1 && s3) return "【先難後易 · 倒吃甘蔗局】開局雖然面臨卡關、拖延或口舌摩擦，但只要撐過前期磨合，終局必能迎來轉機與收穫。";
+    if (s1 && !s3) return "【先吉後凶 · 高開低走局】開局看似順風順水，但切忌掉以輕心！越到後期越容易在細節條款或突發變數上翻船，必須提前設好防線。";
+    if (s1 && !s2 && s3) return "【波折有驚無險局】底子穩固且最終結果是好的，但中間執行過程一定會遇到一段卡關或爭執，保持耐心即可過關。";
+    return "【起伏轉折局】局勢處於動態變化中，中段的處理方式將直接決定最終成敗，不宜被動等待。";
+  }
+
+  const SHICHEN_LIST = [
+    { name: "子時 (23:00-01:00)", val: 1 }, { name: "丑時 (01:00-03:00)", val: 2 },
+    { name: "寅時 (03:00-05:00)", val: 3 }, { name: "卯時 (05:00-07:00)", val: 4 },
+    { name: "辰時 (07:00-09:00)", val: 5 }, { name: "巳時 (09:00-11:00)", val: 6 },
+    { name: "午時 (11:00-13:00)", val: 7 }, { name: "未時 (13:00-15:00)", val: 8 },
+    { name: "申時 (15:00-17:00)", val: 9 }, { name: "酉時 (17:00-19:00)", val: 10 },
+    { name: "戌時 (19:00-21:00)", val: 11 }, { name: "亥時 (21:00-23:00)", val: 12 }
+  ];
+
+  let currentMode = "number";
+  let lastSessionState = null;
+
+  function calculateXiaoLiuRen(step1, step2, step3) {
+    const idx1 = (step1 - 1) % 6;
+    const idx2 = (idx1 + step2 - 1) % 6;
+    const idx3 = (idx2 + step3 - 1) % 6;
+    return [SIX_GODS[idx1], SIX_GODS[idx2], SIX_GODS[idx3]];
+  }
+
+  function getCurrentLunarParams() {
+    const now = new Date();
+    const hour = now.getHours();
+    const shichenVal = Math.floor(((hour + 1) % 24) / 2) + 1;
+    const formatter = new Intl.DateTimeFormat("zh-TW-u-ca-chinese", { month: "numeric", day: "numeric" });
+    const parts = formatter.formatToParts(now);
+    const month = parseInt((parts.find(p => p.type === "month")?.value || "1").replace(/\D/g, ""), 10) || 1;
+    const day = parseInt((parts.find(p => p.type === "day")?.value || "1").replace(/\D/g, ""), 10) || 1;
+    return { month, day, shichenVal };
+  }
+
+  function initSelectOptions() {
+    const monthSel = document.getElementById("lunarMonth");
+    const daySel = document.getElementById("lunarDay");
+    const shichenSel = document.getElementById("shichen");
+    for (let m = 1; m <= 12; m++) monthSel.add(new Option(`農曆 ${m} 月`, m));
+    for (let d = 1; d <= 30; d++) daySel.add(new Option(`農曆 ${d} 日`, d));
+    SHICHEN_LIST.forEach(s => shichenSel.add(new Option(s.name, s.val)));
+    syncCurrentTime();
+  }
+
+  function syncCurrentTime() {
+    const { month, day, shichenVal } = getCurrentLunarParams();
+    document.getElementById("lunarMonth").value = month;
+    document.getElementById("lunarDay").value = day;
+    document.getElementById("shichen").value = shichenVal;
+  }
+
+  function showError(msg) {
+    const errEl = document.getElementById("errorMsg");
+    errEl.textContent = msg;
+    errEl.style.display = msg ? "block" : "none";
+  }
+
+  function updateHandVisual(results) {
+    for (let i = 0; i < 6; i++) {
+      document.querySelector(`#node-${i} circle`).setAttribute("class", "node-circle");
+    }
+    results.forEach((god, idx) => {
+      document.querySelector(`#node-${god.index} circle`).setAttribute("class", `node-circle node-active-${idx + 1}`);
+    });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  function renderResults(results, metaText, shouldScroll = true) {
+    const section = document.getElementById("resultSection");
+    const header = document.getElementById("resultHeader");
+    const matter = document.getElementById("matterInput").value.trim();
+    const categorySel = document.getElementById("categorySelect");
+    const catKey = categorySel.value;
+    const catLabel = categorySel.options[categorySel.selectedIndex].text;
+
+    const [g1, g2, g3] = results;
+    const triad = generateTriadOracle(g1, g2, g3);
+    const trajectory = synthesizeTrajectory(g1, g2, g3);
+    const wxEarly = getWuxingInteraction(g1, g2, "初段轉中段");
+    const wxFinal = getWuxingInteraction(g2, g3, "中段轉終局");
+
+    lastSessionState = {
+      results, metaText, matter, catKey, catLabel, triad, trajectory, wxEarly, wxFinal,
+      timestamp: new Date().toLocaleString("zh-TW", { hour12: false })
+    };
+
+    header.innerHTML = `<strong>【田禾宮課單】</strong>${metaText} ｜ <strong>維度：</strong>${catLabel.split(" ")[0]}` +
+      (matter ? `<br /><strong>祈問事項：</strong>${escapeHtml(matter)}` : "");
+
+    // 1. 渲染 216 卦專屬三合課訣匾額（含關鍵轉折提醒）
+    document.getElementById("triadOracleBox").innerHTML = `
+      <div class="triad-header">
+        <div class="triad-title-group">
+          <span class="triad-stamp">古傳百六課訣</span>
+          <span class="triad-name">${triad.title}</span>
+        </div>
+        <span class="triad-code">第 ${triad.serialNo} / 216 課 · 【${g1.name} → ${g2.name} → ${g3.name}】</span>
+      </div>
+      <div class="triad-verse">「${triad.verse}」</div>
+      <div class="triad-judgment"><strong>三合總斷：</strong>${triad.judgment}</div>
+      <div class="triad-turning">
+        <strong>應期與時機提示：</strong>${g3.timingHint}
+      </div>
+    `;
+
+    // 2. 渲染三才階段深度卡片（含階段專屬行動心法）
+    const stageTitles = ["初段 · 起因與現況", "中段 · 過程與變數", "終局 · 結果與落點"];
+    results.forEach((god, idx) => {
+      const card = document.getElementById(`card-stage${idx + 1}`);
+      card.innerHTML = `
+        <div>
+          <div class="stage-header">
+            <div class="stage-title-left">
+              <span class="stage-label">${stageTitles[idx]}</span>
+              <span class="god-name">${god.name}</span>
+            </div>
+            <span class="badge ${god.badgeClass}">${god.luck} · 五行屬${god.element} · ${god.deity}</span>
+          </div>
+          <div class="stage-desc">${god.stageMeanings[idx]}</div>
+        </div>
+        <div class="stage-tip"><strong>${god.stageTips[idx]}</strong></div>
+      `;
+    });
+
+    // 3. 渲染左側：局勢演變與雙重五行生剋詳解
+    document.getElementById("wuxingAnalysis").innerHTML = `
+      <h3>局勢演變與五行生剋詳解</h3>
+      <p><strong>整體格局定調：</strong>${trajectory}</p>
+
+      <div class="wuxing-card">
+        <div style="color: var(--indigo-blue); font-weight: bold; font-size: 0.94rem;">
+          一、起因轉過程（${g1.name}·${g1.element} ➔ ${g2.name}·${g2.element}）：${wxEarly.type}
+        </div>
+        <div style="font-size: 0.86rem; color: #8c5e11; font-weight: 700; margin: 3px 0 5px;">演變特徵：${wxEarly.trend}</div>
+        <p style="font-size: 0.92rem; line-height: 1.75; color: var(--text-ink);">${wxEarly.desc}</p>
+      </div>
+
+      <div class="wuxing-card">
+        <div style="color: var(--cinnabar-red); font-weight: bold; font-size: 0.94rem;">
+          二、過程轉終局（${g2.name}·${g2.element} ➔ ${g3.name}·${g3.element}）：${wxFinal.type}
+        </div>
+        <div style="font-size: 0.86rem; color: #8c5e11; font-weight: 700; margin: 3px 0 5px;">決戰關鍵：${wxFinal.trend}</div>
+        <p style="font-size: 0.92rem; line-height: 1.75; color: var(--text-ink);">${wxFinal.desc}</p>
+      </div>
+
+      <div class="yi-ji-grid">
+        <div class="yi-box">
+          <strong>【終局宜行】</strong>
+          ${g3.yi}
+        </div>
+        <div class="ji-box">
+          <strong>【終局切忌】</strong>
+          ${g3.ji}
+        </div>
+      </div>
+    `;
+
+    // 4. 渲染右側：終局領域深度剖析、行動錦囊與古訣白話逐句解
+    const domainObj = g3.domains[catKey];
+    document.getElementById("finalDetail").innerHTML = `
+      <h3>終局【${g3.name}】·「${catLabel.split(" ")[0]}」深度解籤</h3>
+
+      <div class="sub-block" style="border-top: none; margin-top: 4px; padding-top: 0;">
+        <div class="sub-block-title">一、局勢深度剖析</div>
+        <p style="font-size: 0.95rem; line-height: 1.8; color: var(--text-ink);">${domainObj.analysis}</p>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-block-title" style="color: var(--cinnabar-red);">二、實戰應對與行動方針</div>
+        <p style="font-size: 0.95rem; line-height: 1.8; color: var(--text-ink);">${domainObj.action}</p>
+      </div>
+
+      <div class="poem-box">
+        <div class="poem-verse">本宮古訣：「${g3.poem}」</div>
+        <div class="poem-explain">${g3.poemBreakdown}</div>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <span class="tag-pill">吉利方位：${g3.direction}</span>
+        <span class="tag-pill">應期數理：${g3.numbers}</span>
+        <span class="tag-pill">臨值神獸：${g3.deity}</span>
+      </div>
+    `;
+
+    updateHandVisual(results);
+    section.style.display = "block";
+
+    if (shouldScroll) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /**
+   * 4. 動態高度高解析度靈籤圖卡匯出引擎 (完整收錄詳盡解籤文字，絕不截斷)
+   */
+  function measureWrappedLines(ctx, text, maxWidth) {
+    const chars = Array.from(text);
+    const lines = [];
+    let line = "";
+    for (let i = 0; i < chars.length; i++) {
+      const testLine = line + chars[i];
+      if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+        lines.push(line);
+        line = chars[i];
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawWrappedLines(ctx, lines, x, startY, lineHeight) {
+    let y = startY;
+    for (const l of lines) {
+      ctx.fillText(l, x, y);
+      y += lineHeight;
+    }
+    return y;
+  }
+
+  function exportFortuneImage() {
+    if (!lastSessionState) return;
+    const { results, metaText, matter, catKey, catLabel, triad, trajectory, wxEarly, wxFinal, timestamp } = lastSessionState;
+    const [g1, g2, g3] = results;
+    const domainObj = g3.domains[catKey];
+
+    const W = 920;
+    const contentW = W - 120; // 800px 內文寬度
+    const serifFont = '"Noto Serif TC", "PMingLiU", "MingLiU", Georgia, serif';
+
+    // 先建立量測用畫布計算所有段落實際高度
+    const measureCanvas = document.createElement("canvas");
+    const mCtx = measureCanvas.getContext("2d");
+
+    mCtx.font = `18px ${serifFont}`;
+    const triadJudgmentLines = measureWrappedLines(mCtx, `${triad.judgment}（${g3.timingHint}）`, contentW, 28);
+    const stage1Lines = measureWrappedLines(mCtx, `【初段·${g1.name}】${g1.stageMeanings[0]} ${g1.stageTips[0]}`, contentW, 27);
+    const stage2Lines = measureWrappedLines(mCtx, `【中段·${g2.name}】${g2.stageMeanings[1]} ${g2.stageTips[1]}`, contentW, 27);
+    const stage3Lines = measureWrappedLines(mCtx, `【終局·${g3.name}】${g3.stageMeanings[2]} ${g3.stageTips[2]}`, contentW, 27);
+    const wuxingLines = measureWrappedLines(
+      mCtx,
+      `${trajectory} 初轉中為「${wxEarly.type}」（${wxEarly.trend}）；中轉終為「${wxFinal.type}」（${wxFinal.trend}）：${wxFinal.desc}`,
+      contentW,
+      28
+    );
+    const analysisLines = measureWrappedLines(mCtx, domainObj.analysis, contentW, 28);
+    const actionLines = measureWrappedLines(mCtx, domainObj.action, contentW, 28);
+    const yiJiLines = measureWrappedLines(mCtx, `【宜】${g3.yi}   【忌】${g3.ji}`, contentW, 27);
+    mCtx.font = `italic 17px ${serifFont}`;
+    const poemLines = measureWrappedLines(mCtx, `本宮古訣：「${g3.poem}」— ${g3.poemBreakdown}`, contentW, 26);
+
+    // 動態計算總高度 H
+    const topSectionH = matter ? 550 : 522;
+    const dynamicBodyH =
+      (triadJudgmentLines.length * 28 + 44) +
+      (stage1Lines.length * 27 + stage2Lines.length * 27 + stage3Lines.length * 27 + 56) +
+      (wuxingLines.length * 28 + 46) +
+      (analysisLines.length * 28 + 44) +
+      (actionLines.length * 28 + 44) +
+      (yiJiLines.length * 27 + 20) +
+      (poemLines.length * 26 + 50);
+
+    const H = Math.max(1450, topSectionH + dynamicBodyH + 90);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 繪製底色與雙線外框
+    ctx.fillStyle = "#f7f3eb";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#9c8265";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.strokeStyle = "#d5c6b0";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(34, 34, W - 68, H - 68);
+
+    const corners = [[34, 34], [W - 46, 34], [34, H - 46], [W - 46, H - 46]];
+    ctx.fillStyle = "#b07d24";
+    corners.forEach(([cx, cy]) => ctx.fillRect(cx, cy, 12, 12));
+
+    // 繪製田禾宮圓印（含 file:// 跨域防護）
+    const logoImg = document.getElementById("templeLogoImg");
+    const emblemX = 130, emblemY = 125, emblemR = 56;
+    let useCleanFallback = false;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(emblemX, emblemY, emblemR, 0, Math.PI * 2);
+    ctx.fillStyle = "#fffdf9";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#b07d24";
+    ctx.stroke();
+    ctx.clip();
+
+    let imageDrawn = false;
+    if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+      try {
+        ctx.drawImage(logoImg, emblemX - emblemR * 1.15, emblemY - emblemR * 1.15, emblemR * 2.3, emblemR * 2.3);
+        ctx.getImageData(emblemX, emblemY, 1, 1);
+        imageDrawn = true;
+      } catch (_) {
+        useCleanFallback = true;
+      }
+    }
+    if (!imageDrawn && !useCleanFallback) {
+      drawSealEmblem(ctx, emblemX, emblemY);
+    }
+    ctx.restore();
+
+    if (useCleanFallback) {
+      const cleanCanvas = document.createElement("canvas");
+      cleanCanvas.width = W;
+      cleanCanvas.height = H;
+      const cCtx = cleanCanvas.getContext("2d");
+      cCtx.fillStyle = "#f7f3eb";
+      cCtx.fillRect(0, 0, W, H);
+      cCtx.strokeStyle = "#9c8265";
+      cCtx.lineWidth = 4;
+      cCtx.strokeRect(24, 24, W - 48, H - 48);
+      cCtx.strokeStyle = "#d5c6b0";
+      cCtx.lineWidth = 1.5;
+      cCtx.strokeRect(34, 34, W - 68, H - 68);
+      cCtx.fillStyle = "#b07d24";
+      corners.forEach(([cx, cy]) => cCtx.fillRect(cx, cy, 12, 12));
+      drawSealEmblem(cCtx, emblemX, emblemY);
+      renderFullCardContent(cCtx, W, H, serifFont, {
+        results, metaText, matter, catLabel, triad, g3, timestamp,
+        triadJudgmentLines, stage1Lines, stage2Lines, stage3Lines,
+        wuxingLines, analysisLines, actionLines, yiJiLines, poemLines
+      });
+      triggerCanvasDownload(cleanCanvas, triad.serialNo, g3.name);
+      return;
+    }
+
+    renderFullCardContent(ctx, W, H, serifFont, {
+      results, metaText, matter, catLabel, triad, g3, timestamp,
+      triadJudgmentLines, stage1Lines, stage2Lines, stage3Lines,
+      wuxingLines, analysisLines, actionLines, yiJiLines, poemLines
+    });
+    triggerCanvasDownload(canvas, triad.serialNo, g3.name);
+  }
+
+  function drawSealEmblem(ctx, cx, cy) {
+    ctx.fillStyle = "#fdf2f2";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 54, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#a62c2b";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#a62c2b";
+    ctx.font = 'bold 22px "Noto Serif TC", "PMingLiU", serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("田禾宮", cx, cy - 10);
+    ctx.font = 'bold 15px "Noto Serif TC", "PMingLiU", serif';
+    ctx.fillStyle = "#8c5e11";
+    ctx.fillText("靈籤印", cx, cy + 16);
+  }
+
+  function renderFullCardContent(ctx, W, H, serifFont, payload) {
+    const {
+      results, metaText, matter, catLabel, triad, g3, timestamp,
+      triadJudgmentLines, stage1Lines, stage2Lines, stage3Lines,
+      wuxingLines, analysisLines, actionLines, yiJiLines, poemLines
+    } = payload;
+
+    const titleStartX = 210;
+    const maxTitleWidth = (W - 60) - titleStartX;
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#a62c2b";
+    ctx.font = `bold 23px ${serifFont}`;
+    ctx.fillText("田 禾 宮  ·  小 六 壬 深度 靈 籤 課 單", titleStartX, 106);
+
+    const mainTitleText = `第 ${triad.serialNo} 課 ｜ ${triad.title}`;
+    let titleFontSize = 30;
+    ctx.font = `bold ${titleFontSize}px ${serifFont}`;
+    while (ctx.measureText(mainTitleText).width > maxTitleWidth && titleFontSize > 19) {
+      titleFontSize -= 1;
+      ctx.font = `bold ${titleFontSize}px ${serifFont}`;
+    }
+    ctx.fillStyle = "#2b211a";
+    ctx.fillText(mainTitleText, titleStartX, 152);
+
+    ctx.fillStyle = "#fffdf9";
+    ctx.fillRect(60, 205, W - 120, matter ? 74 : 46);
+    ctx.strokeStyle = "#d5c6b0";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(60, 205, W - 120, matter ? 74 : 46);
+
+    ctx.fillStyle = "#6e5d4f";
+    ctx.font = `600 18px ${serifFont}`;
+    ctx.fillText(`起課依據：${metaText}   ｜   占問類別：${catLabel.split(" ")[0]}`, 78, 234);
+    if (matter) {
+      ctx.fillStyle = "#2b211a";
+      ctx.fillText(`祈問事項：${matter}`, 78, 264);
+    }
+
+    let y = matter ? 305 : 278;
+
+    const cardW = (W - 150) / 3;
+    const cardH = 140;
+    const stageLabels = ["初段 · 起因", "中段 · 過程", "終局 · 落點"];
+    results.forEach((god, i) => {
+      const cx = 60 + i * (cardW + 15);
+      ctx.fillStyle = i === 2 ? "#fffaf0" : "#f2ece1";
+      ctx.fillRect(cx, y, cardW, cardH);
+      ctx.strokeStyle = i === 2 ? "#b07d24" : "#d5c6b0";
+      ctx.lineWidth = i === 2 ? 2.5 : 1.5;
+      ctx.strokeRect(cx, y, cardW, cardH);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#6e5d4f";
+      ctx.font = `600 16px ${serifFont}`;
+      ctx.fillText(stageLabels[i], cx + cardW / 2, y + 28);
+
+      ctx.fillStyle = i === 2 ? "#a62c2b" : "#2b211a";
+      ctx.font = `bold 35px ${serifFont}`;
+      ctx.fillText(god.name, cx + cardW / 2, y + 76);
+
+      ctx.fillStyle = god.luck.includes("吉") ? "#266b4c" : "#a62c2b";
+      ctx.font = `bold 16px ${serifFont}`;
+      ctx.fillText(`${god.luck} · ${god.element} · ${god.deity}`, cx + cardW / 2, y + 114);
+    });
+
+    y += cardH + 22;
+
+    ctx.fillStyle = "#fffaf0";
+    ctx.fillRect(60, y, W - 120, 68);
+    ctx.strokeStyle = "#b07d24";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(60, y, W - 120, 68);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#a62c2b";
+    ctx.font = `bold 20px ${serifFont}`;
+    ctx.fillText(`「${triad.verse}」`, W / 2, y + 42);
+
+    y += 92;
+
+    // 1. 古傳三合總斷
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#8c5e11";
+    ctx.font = `bold 20px ${serifFont}`;
+    ctx.fillText("【古傳三合總斷與應期】", 60, y);
+    y += 28;
+    ctx.fillStyle = "#2b211a";
+    ctx.font = `18px ${serifFont}`;
+    y = drawWrappedLines(ctx, triadJudgmentLines, 60, y, 28) + 12;
+
+    // 2. 三才階段詳解
+    ctx.fillStyle = "#2c5282";
+    ctx.font = `bold 20px ${serifFont}`;
+    ctx.fillText("【三才階段流轉詳解】", 60, y);
+    y += 28;
+    ctx.fillStyle = "#2b211a";
+    ctx.font = `18px ${serifFont}`;
+    y = drawWrappedLines(ctx, stage1Lines, 60, y, 27) + 6;
+    y = drawWrappedLines(ctx, stage2Lines, 60, y, 27) + 6;
+    y = drawWrappedLines(ctx, stage3Lines, 60, y, 27) + 12;
+
+    // 3. 五行生剋演變
+    ctx.fillStyle = "#8c5e11";
+    ctx.font = `bold 20px ${serifFont}`;
+    ctx.fillText("【局勢演變與五行生剋】", 60, y);
+    y += 28;
+    ctx.fillStyle = "#2b211a";
+    ctx.font = `18px ${serifFont}`;
+    y = drawWrappedLines(ctx, wuxingLines, 60, y, 28) + 12;
+
+    // 4. 領域深度剖析
+    ctx.fillStyle = "#a62c2b";
+    ctx.font = `bold 20px ${serifFont}`;
+    ctx.fillText(`【終局「${g3.name}」· ${catLabel.split(" ")[0]}局勢剖析】`, 60, y);
+    y += 28;
+    ctx.fillStyle = "#2b211a";
+    ctx.font = `18px ${serifFont}`;
+    y = drawWrappedLines(ctx, analysisLines, 60, y, 28) + 12;
+
+    // 5. 田禾宮行動錦囊
+    ctx.fillStyle = "#266b4c";
+    ctx.font = `bold 20px ${serifFont}`;
+    ctx.fillText("【田禾宮實戰行動錦囊】", 60, y);
+    y += 28;
+    ctx.fillStyle = "#2b211a";
+    ctx.font = `18px ${serifFont}`;
+    y = drawWrappedLines(ctx, actionLines, 60, y, 28) + 8;
+    y = drawWrappedLines(ctx, yiJiLines, 60, y, 27) + 12;
+
+    // 6. 古訣與方位
+    ctx.fillStyle = "#6e5d4f";
+    ctx.font = `italic 17px ${serifFont}`;
+    y = drawWrappedLines(ctx, poemLines, 60, y, 26) + 8;
+
+    ctx.fillStyle = "#8c5e11";
+    ctx.font = `bold 17px ${serifFont}`;
+    ctx.fillText(`吉利方位：${g3.direction}   ｜   應期數理：${g3.numbers}   ｜   值日神獸：${g3.deity}`, 60, y);
+
+    // 頁尾
+    ctx.strokeStyle = "#d5c6b0";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(60, H - 72);
+    ctx.lineTo(W - 60, H - 72);
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#6e5d4f";
+    ctx.font = `16px ${serifFont}`;
+    ctx.fillText(`田禾宮 · 敬製  ｜  起課時間：${timestamp}  ｜  卦象僅供參悟，事在人為`, W / 2, H - 44);
+  }
+
+  function triggerCanvasDownload(canvas, serialNo, finalGodName) {
+    const link = document.createElement("a");
+    link.download = `田禾宮小六壬_第${serialNo}課_${finalGodName}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initTempleEmblem();
+    initSelectOptions();
+
+    const btnAux = document.getElementById("btnAuxAction");
+    const btnMain = document.getElementById("btnMainCalc");
+
+    document.getElementById("categorySelect").addEventListener("change", () => {
+      if (lastSessionState) {
+        renderResults(lastSessionState.results, lastSessionState.metaText, false);
+      }
+    });
+
+    document.getElementById("btnExportImg").addEventListener("click", exportFortuneImage);
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        document.getElementById("panel-number").style.display = currentMode === "number" ? "block" : "none";
+        document.getElementById("panel-lunar").style.display = currentMode === "lunar" ? "block" : "none";
+        btnAux.textContent = currentMode === "number" ? "隨機取數" : "帶入此刻";
+        showError("");
+      });
+    });
+
+    btnAux.addEventListener("click", () => {
+      showError("");
+      if (currentMode === "number") {
+        const rand = () => Math.floor(Math.random() * 99) + 1;
+        document.getElementById("num1").value = rand();
+        document.getElementById("num2").value = rand();
+        document.getElementById("num3").value = rand();
+      } else {
+        syncCurrentTime();
+      }
+    });
+
+    btnMain.addEventListener("click", () => {
+      showError("");
+      if (currentMode === "number") {
+        const n1 = parseInt(document.getElementById("num1").value, 10);
+        const n2 = parseInt(document.getElementById("num2").value, 10);
+        const n3 = parseInt(document.getElementById("num3").value, 10);
+        if (!Number.isInteger(n1) || n1 < 1 || !Number.isInteger(n2) || n2 < 1 || !Number.isInteger(n3) || n3 < 1) {
+          showError("請輸入三個大於或等於 1 的正整數！");
+          return;
+        }
+        renderResults(calculateXiaoLiuRen(n1, n2, n3), `靈動報數（${n1}, ${n2}, ${n3}）`, true);
+      } else {
+        const m = parseInt(document.getElementById("lunarMonth").value, 10);
+        const d = parseInt(document.getElementById("lunarDay").value, 10);
+        const s = parseInt(document.getElementById("shichen").value, 10);
+        const sName = SHICHEN_LIST.find(item => item.val === s)?.name.split(" ")[0] || "";
+        renderResults(calculateXiaoLiuRen(m, d, s), `農曆 ${m} 月 ${d} 日 ${sName}`, true);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
